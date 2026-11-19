@@ -10,6 +10,9 @@ namespace GuessTheNumber.Services
         private int attempts;
         private bool isFinished;
 
+        private GuessValidator validator = new GuessValidator();
+        private GuessAnalyzer analyzer = new GuessAnalyzer();
+
         public event Action<string> OnMessage;
         public event Action<GameResult> OnGameEnded;
 
@@ -41,14 +44,13 @@ namespace GuessTheNumber.Services
 
         public void MakeGuess(int guess)
         {
-            if (isFinished)
+            if (validator.IsGameAlreadyFinished(isFinished))
             {
                 if (OnMessage != null)
                     OnMessage("Игра уже закончена!");
                 return;
             }
-
-            if (guess < settings.Difficulty.Min || guess > settings.Difficulty.Max)
+            if (validator.IsGuessInRange(guess, settings.Difficulty) == false)
             {
                 if (OnMessage != null)
                     OnMessage("Число должно быть от " + settings.Difficulty.Min + " до " + settings.Difficulty.Max);
@@ -56,33 +58,34 @@ namespace GuessTheNumber.Services
             }
 
             attempts++;
+            string result = analyzer.Analyze(guess, secretNumber, attempts, settings.Difficulty.MaxAttempts);
 
-            if (guess == secretNumber)
+            if (result == "win")
             {
                 isFinished = true;
                 if (OnMessage != null)
                     OnMessage("Правильно! Число было " + secretNumber + ". Ты угадал за " + attempts + " попыток!");
 
-                GameResult result = new GameResult(settings.PlayerName, settings.Difficulty.Name, secretNumber, attempts, true);
+                GameResult gameResult = new GameResult(settings.PlayerName, settings.Difficulty.Name, secretNumber, attempts, true);
                 if (OnGameEnded != null)
-                    OnGameEnded(result);
+                    OnGameEnded(gameResult);
             }
-            else if (attempts >= settings.Difficulty.MaxAttempts)
+            else if (result == "lose")
             {
                 isFinished = true;
                 if (OnMessage != null)
                     OnMessage("Попытки закончились. Я загадал " + secretNumber);
 
-                GameResult result = new GameResult(settings.PlayerName, settings.Difficulty.Name, secretNumber, attempts, false);
+                GameResult gameResult = new GameResult(settings.PlayerName, settings.Difficulty.Name, secretNumber, attempts, false);
                 if (OnGameEnded != null)
-                    OnGameEnded(result);
+                    OnGameEnded(gameResult);
             }
-            else if (guess < secretNumber)
+            else if (result == "higher")
             {
                 if (OnMessage != null)
                     OnMessage("Моё число БОЛЬШЕ. Осталось попыток: " + AttemptsLeft);
             }
-            else
+            else 
             {
                 if (OnMessage != null)
                     OnMessage("Моё число МЕНЬШЕ. Осталось попыток: " + AttemptsLeft);
