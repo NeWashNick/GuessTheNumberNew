@@ -5,6 +5,14 @@ namespace GuessTheNumber
 {
     class Program
     {
+        public ConsoleUI ConsoleUI
+        {
+            get => default;
+            set
+            {
+            }
+        }
+
         static void Main(string[] args)
         {
             INumberGenerator generator = new RandomNumberGenerator();

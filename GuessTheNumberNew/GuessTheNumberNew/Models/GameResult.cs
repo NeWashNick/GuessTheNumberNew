@@ -9,5 +9,13 @@
         {
             Difficulty = difficulty;
         }
+
+        public Difficulty Difficulty1
+        {
+            get => default;
+            set
+            {
+            }
+        }
     }
 }

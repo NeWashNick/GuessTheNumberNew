@@ -26,6 +26,46 @@ namespace GuessTheNumber.Services
             get { return settings.Difficulty.MaxAttempts - attempts; }
         }
 
+        public GuessValidator GuessValidator
+        {
+            get => default;
+            set
+            {
+            }
+        }
+
+        public GuessAnalyzer GuessAnalyzer
+        {
+            get => default;
+            set
+            {
+            }
+        }
+
+        public INumberGenerator INumberGenerator
+        {
+            get => default;
+            set
+            {
+            }
+        }
+
+        public GameSettings GameSettings
+        {
+            get => default;
+            set
+            {
+            }
+        }
+
+        public GameResult GameResult
+        {
+            get => default;
+            set
+            {
+            }
+        }
+
         public Game(INumberGenerator generator)
         {
             this.generator = generator;

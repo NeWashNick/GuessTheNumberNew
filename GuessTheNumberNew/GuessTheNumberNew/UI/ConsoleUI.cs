@@ -21,6 +21,38 @@ namespace GuessTheNumber.UI
             game.OnGameEnded += GameEnded;
         }
 
+        public Game Game
+        {
+            get => default;
+            set
+            {
+            }
+        }
+
+        public GameSettings GameSettings
+        {
+            get => default;
+            set
+            {
+            }
+        }
+
+        public IStatisticsStorage IStatisticsStorage
+        {
+            get => default;
+            set
+            {
+            }
+        }
+
+        public Statistics Statistics
+        {
+            get => default;
+            set
+            {
+            }
+        }
+
         public void Run()
         {
             Console.WriteLine("УГАДАЙ ЧИСЛО");

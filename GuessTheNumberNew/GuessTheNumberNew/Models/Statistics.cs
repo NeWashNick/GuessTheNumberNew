@@ -8,6 +8,14 @@
         public int BestAttempts = int.MaxValue;
         public string BestDifficulty = "-";
 
+        public GameResult GameResult
+        {
+            get => default;
+            set
+            {
+            }
+        }
+
         public double GetWinPercent()
         {
             if (TotalGames == 0)
